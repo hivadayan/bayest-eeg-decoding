@@ -50,6 +50,7 @@ Invoke-BayEst src\temporal_generalization.py
 Invoke-BayEst src\decode_incorrect.py
 Invoke-BayEst src\infer_decoding.py
 Invoke-BayEst src\fit_neural_behavior.py
+Invoke-BayEst src\fit_neural_behavior_random_slopes.py
 ```
 
 Preprocessing and the stimulus, choice and temporal-generalization scripts accept `--resume` in the same workspace to reuse completed, verified participant checkpoints. The three decoder scripts also accept `--aggregate-only` when every participant checkpoint is available. The score checkpoint fingerprints include file metadata. If archived files were copied and their timestamps changed, rerun the dependent stages in the new workspace. The default commands above create fresh fits.
@@ -67,6 +68,7 @@ $BayEstModels = Join-Path $BayEstCheck 'models'
 Invoke-BayEst src\decode_incorrect.py --output $BayEstErrors
 Invoke-BayEst src\infer_decoding.py --incorrect-output $BayEstErrors --output $BayEstInference
 Invoke-BayEst src\fit_neural_behavior.py --output $BayEstModels
+Invoke-BayEst src\fit_neural_behavior_random_slopes.py --trials (Join-Path $BayEstModels 'neural_behavior_trials.csv') --output $BayEstModels
 ```
 
 | Checkpoint | Expected result |
@@ -79,7 +81,8 @@ Invoke-BayEst src\fit_neural_behavior.py --output $BayEstModels
 | `results/incorrect_decoding/pair_support.csv` | 15,115 primary pairs from 5,108 contributing held-out incorrect trials |
 | `results/statistical_integration/primary_tests.csv` | H1 +0.04243327, H2 −0.00410795 and H3 +0.04574954 AUC |
 | `results/statistical_integration/inference_audit.json` | Corrected cluster counts 2, 0 and 2 for RQ1, RQ2 and RQ3 |
-| `results/statistical_integration/neural_behavior_audit.json` | Three fitted mixed models using all 50,389 trials |
+| `results/statistical_integration/neural_behavior_audit.json` | Three original random-intercept models using all 50,389 trials |
+| `results/statistical_integration/neural_behavior_random_slopes.csv` | Six follow-up estimates pooling slopes from all 33 participants. For right choice, the late score’s odds-ratio interval is 1.127–1.449 and the early score’s interval includes 1 |
 
 To move the final report with its figures, keep `FINAL_RESEARCH_REPORT.md`, this guide, supporting reports and the linked files at their existing relative paths. Git LFS stores the generated NumPy archives. Run `git lfs pull` after cloning if the archives were not downloaded during checkout. Checkpoint fingerprints include file timestamps, so use the rebuild commands on a new clone if a checkpoint fails validation.
 

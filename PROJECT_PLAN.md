@@ -174,6 +174,8 @@ Deliverable — incorrect-trial stimulus and choice decoding curves, uncertainty
 
 Completed. See the [Statistical integration report](STATISTICAL_INTEGRATION_REPORT.md). The prespecified positive-direction tests supported H1 and H3 after Holm correction (adjusted p = 0.000090 and 0.00274), while H2’s estimate pointed opposite to the prediction (adjusted p = 0.99117). Four pre-response choice-related clusters survived correction. All three trial-level models converged on 50,389 trials from 33 participants. Both neural reaction-time intervals included zero.
 
+A follow-up analysis allowed the neural slopes to vary across participants. The late choice association with reporting right remained clear (odds ratio 1.278, 95% confidence interval 1.127–1.449). The early stimulus interval included 1. The final interpretation uses the follow-up intervals for the neural–behavioral associations.
+
 - Relate held-out neural decoder scores to reaction time, decision correctness and choice using appropriate regression models with participant effects and experimental covariates.
 - Perform the predefined permutation tests, confidence intervals, effect sizes and multiple-comparison corrections for decoding curves, temporal generalization and incorrect-trial contrasts.
 - Discuss the role of response preparation in interpreting choice-related decoding, given the fixed key response mapping.

@@ -80,7 +80,7 @@ Four response-locked clusters survived correction, two on all trials and two on 
 
 ### Secondary neural–behavioral associations
 
-All 50,389 trials contributed to three participant-random-intercept models with behavioral covariates. Per standard deviation, the late right-oriented choice score was associated with higher odds of reporting right (odds ratio 1.252, approximate 95% credible interval 1.218–1.286). When aligned to objective motion, a higher late choice score was associated with lower odds of error (0.791, 0.769–0.814). The early stimulus score showed smaller associations in the same directions (odds ratios 1.052 and 0.961, respectively). In the log reaction-time model, the 95% intervals for both neural coefficients included zero. The initial reaction-time optimizer returned a singular random-intercept estimate. A second optimizer converged on the same model with positive participant variance, and a separate optimizer independently verified the solution. [Models, covariates and intervals](STATISTICAL_INTEGRATION_REPORT.md)
+The planned models used a common neural slope across participants. A follow-up analysis fit separate slopes for each of the 33 participants across the same 50,389 trials and pooled them with a random-effects model. Per standard deviation, the late right-oriented choice score was associated with higher odds of reporting right (odds ratio 1.278, 95% confidence interval 1.127–1.449). When aligned to objective motion, the late score was associated with lower odds of error (0.765, 0.671–0.872). Early stimulus intervals included 1 for both binary outcomes, and both neural intervals for log reaction time included zero. These secondary results use the participant-varying intervals. [Models, covariates and intervals](STATISTICAL_INTEGRATION_REPORT.md)
 
 ## Discussion
 
@@ -100,5 +100,5 @@ Reported-choice information gained a relative decoding advantage as participants
 - [Primary numerical results](results/statistical_integration/primary_tests.csv)
 - [Component estimates and matching sensitivities](results/statistical_integration/component_estimates.csv)
 - [Participant-level contrasts](results/statistical_integration/primary_participant_contrasts.csv)
-- [Neural–behavioral model estimates](results/statistical_integration/neural_behavior_effects.csv)
+- [Participant-varying neural–behavioral estimates](results/statistical_integration/neural_behavior_random_slopes.csv)
 - [Project tracker and supporting reports](PROJECT_PLAN.md)

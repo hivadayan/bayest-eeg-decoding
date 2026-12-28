@@ -41,26 +41,33 @@ Each model included a participant random intercept, full reference direction as 
 
 The two binary models used the specified binomial mixed models with variational Bayes, a fixed-effect Gaussian prior SD of 2 and a random-intercept log-SD prior of 0.5. Their intervals are approximate 95% credible intervals. The log reaction time model used a Gaussian mixed model fitted by maximum likelihood with 95% Wald confidence intervals. The fixed key mapping makes the late choice score compatible with both decision-related signals and motor preparation. Its association with reported choice reflects held-out predictive information from a decoder trained to predict that same outcome.
 
-All 50,389 approved trials, including 5,446 errors, had usable scores in both windows and entered all three models. Both binary models converged on the first attempt. The log reaction time model’s initial optimizer returned a singular random-intercept estimate. A second optimizer converged on the same maximum-likelihood model with positive participant variance. The prespecified GEE fallback was unnecessary.
+All 50,389 approved trials, including 5,446 errors, had usable scores in both windows. The planned random-intercept models estimated a common neural slope across participants. This assumption gave tighter intervals than the follow-up analysis below, particularly for the late choice score. The planned fits are retained as a record of the original specification.
 
-| Outcome | Early objective-motion score, estimate [95% interval] | Late reported-choice score, estimate [95% interval] |
+### Participant-varying neural effects
+
+For the follow-up, we fit each outcome separately for each participant using the same two neural predictors and behavioral covariates as above. This allowed both neural slopes and the nuisance coefficients to vary. We then pooled each neural slope on its coefficient scale using a random-effects model that accounts for within-participant estimation error and between-participant variation. We used the Paule–Mandel variance estimator and modified Hartung–Knapp 95% confidence intervals with 32 degrees of freedom. All 33 participants contributed to each estimate. Odds ratios apply per standard deviation of the corresponding trial-level predictor. [Röver, Knapp and Friede, 2015](https://link.springer.com/article/10.1186/s12874-015-0091-1)
+
+| Outcome | Early objective-motion score [95% CI] | Late reported-choice score [95% CI] |
 | --- | ---: | ---: |
-| Right choice, odds ratio with right-oriented scores | 1.052 [1.024, 1.080] | 1.252 [1.218, 1.286] |
-| Incorrect decision, odds ratio with both scores aligned to objective motion | 0.961 [0.934, 0.988] | 0.791 [0.769, 0.814] |
-| Log reaction time, coefficient with scores aligned to their respective labels | +0.00136 [−0.00121, +0.00392] | +0.00111 [−0.00147, +0.00370] |
+| Right choice, odds ratio with right-oriented scores | 1.036 [0.991, 1.082] | 1.278 [1.127, 1.449] |
+| Incorrect decision, odds ratio with both scores aligned to objective motion | 0.960 [0.912, 1.010] | 0.765 [0.671, 0.872] |
+| Log reaction time, coefficient with scores aligned to their respective labels | +0.00105 [−0.00179, +0.00389] | +0.00166 [−0.00130, +0.00463] |
 
-Higher right-oriented scores were associated with higher odds of reporting right. Higher scores aligned to objective motion were associated with lower odds of error. The two neural coefficients for log reaction time had intervals spanning zero. These are secondary conditional associations in the retained sample. In particular, aligning the choice score to the objective direction makes a score favoring the reported response change sign when that response is incorrect. Its relationship with errors therefore describes predictive information in the decoded choice.
+For reporting right, the late choice interval widened from 1.218–1.286 in the planned model to 1.127–1.449. The estimated between-participant standard deviation was 0.340 on the log-odds scale. The late choice score remained associated with reported choice and with fewer errors when oriented to objective motion. Both early stimulus odds-ratio intervals now include 1, and both reaction-time intervals include zero. These follow-up intervals guide the interpretation of the secondary outcomes. The choice score was trained to predict choice, and orienting it toward objective motion reverses the sign of a score favoring an incorrect report. Its relationship with errors therefore describes predictive information in the decoded choice.
 
 ## Verification
 
 We recomputed each primary contrast from the saved curves or matrices and checked the participant values against Steps 8–10. An independent calculation reproduced the primary null means, Holm p-values, paired effect sizes, bootstrap intervals, all 18 observed t maps and their cluster masses and p-values. We recomputed sampled permutation maxima directly from participant data for all three families. We also independently checked all trial predictors and verified the accepted reaction-time solution using a separate optimizer.
+
+For the follow-up, all 99 participant-specific outcome models passed the design and coefficient checks. An independent root solver reproduced all six pooled estimates, variance components and confidence intervals.
 
 ## Outputs and reproduction
 
 - [Primary tests](results/statistical_integration/primary_tests.csv), [participant contrasts](results/statistical_integration/primary_participant_contrasts.csv), [component and sensitivity estimates](results/statistical_integration/component_estimates.csv) and [primary null distributions](results/statistical_integration/primary_null.npz)
 - [Cluster table](results/statistical_integration/clusters.csv), [cluster null maxima](results/statistical_integration/cluster_null_maxima.npz) and [inference audit](results/statistical_integration/inference_audit.json)
 - [Cluster maps for RQ1](results/statistical_integration/rq1_cluster_maps.npz), [RQ2](results/statistical_integration/rq2_cluster_maps.npz) and [RQ3](results/statistical_integration/rq3_cluster_maps.npz), including the exact masks for corrected clusters
-- [Neural–behavioral estimates](results/statistical_integration/neural_behavior_effects.csv), [model audit](results/statistical_integration/neural_behavior_audit.json), [model trial table](results/statistical_integration/neural_behavior_trials.csv) and [predictor scaling](results/statistical_integration/predictor_scaling.csv)
+- [Participant-varying neural estimates](results/statistical_integration/neural_behavior_random_slopes.csv) and [participant coefficients](results/statistical_integration/neural_behavior_participant_slopes.csv)
+- [Planned random-intercept estimates](results/statistical_integration/neural_behavior_effects.csv), [original model audit](results/statistical_integration/neural_behavior_audit.json), [model trial table](results/statistical_integration/neural_behavior_trials.csv) and [predictor scaling](results/statistical_integration/predictor_scaling.csv)
 
 Run the two scripts from the project root using the existing Python environment.
 
@@ -69,4 +76,5 @@ $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
 & '.\.venv\Scripts\python.exe' -B src\infer_decoding.py
 & '.\.venv\Scripts\python.exe' -B src\fit_neural_behavior.py
+& '.\.venv\Scripts\python.exe' -B src\fit_neural_behavior_random_slopes.py
 ```
