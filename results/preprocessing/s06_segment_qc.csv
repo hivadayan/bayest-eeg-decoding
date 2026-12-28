@@ -1,0 +1,2 @@
+recording_id,eeg_segment_id,start_sample,stop_sample_exclusive,input_trials,bad_channel_count,bad_channels,segment_usable,shared_clip_samples,shared_clip_bursts,shared_clip_guarded_seconds,calibration_train_samples,calibration_test_samples,heog_artifact_samples,veog_artifact_samples,heog_regressed,veog_regressed,eog_corr_before,eog_corr_after
+s06,0,0,3055616,2042,3,Fp1|Fpz|Fp2,True,13878,1,44.6884765625,30911,31855,4019,3541,True,True,0.41737980828985993,0.05913052808078072
