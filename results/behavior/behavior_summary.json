@@ -1,0 +1,19 @@
+{
+  "synchronized_trials": 69333,
+  "synchronized_errors": 7402,
+  "common_trials": 54181,
+  "common_errors": 5513,
+  "primary_participants": 33,
+  "primary_trials": 50389,
+  "primary_errors": 5446,
+  "fold_counts": {
+    "3": 2,
+    "4": 7,
+    "5": 24
+  },
+  "excluded_participants": [
+    "s15",
+    "s27"
+  ],
+  "fold_manifest_sha256": "333769d6c763ac9656a61366d478a6554d080a3534dc6c7f834de7e2cde5cc14"
+}
