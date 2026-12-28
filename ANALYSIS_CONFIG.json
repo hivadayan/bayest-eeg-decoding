@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "fold_manifest": "results/behavior/fold_assignments.csv",
+  "fold_manifest_sha256": "333769d6c763ac9656a61366d478a6554d080a3534dc6c7f834de7e2cde5cc14",
+  "epoch_directory": "results/preprocessing",
+  "primary_participants": 33,
+  "primary_trials": 50389,
+  "primary_errors": 5446,
+  "targets": {"stimulus": "stimulus_label", "choice": "choice_label"},
+  "label_encoding": {"left": 0, "right": 1},
+  "model": {
+    "algorithm": "logistic_regression",
+    "alpha": 1.0,
+    "l1_ratio": 0.0,
+    "solver": "lbfgs",
+    "fit_intercept": true,
+    "max_iter": 1000,
+    "retry_max_iter": 5000,
+    "tol": 0.0001,
+    "class_weight": null,
+    "training_weight": "equal_joint_cell_total",
+    "scaling": "training_fold_per_time_standardization"
+  },
+  "primary_strata": ["reference_axis", "difficulty"],
+  "conditional_auc_other_label": true,
+  "error_auc_condition_other_label": false,
+  "sensitivity_strata": [
+    ["reference_direction", "difficulty"],
+    ["reference_direction", "difficulty", "rt_group"],
+    []
+  ],
+  "windows_seconds": {
+    "early": {"alignment": "stimulus", "min": 0.10, "max": 0.20},
+    "late": {"alignment": "response", "min": -0.15, "max": -0.05},
+    "stability": {"alignment": "response", "min": -0.25, "max": -0.05},
+    "stability_absolute_lag_min": 0.04,
+    "stability_absolute_lag_max": 0.10
+  },
+  "primary_contrasts": [
+    "H1_late_minus_early_choice_minus_stimulus",
+    "H2_response_choice_minus_stimulus_offdiagonal_relative_to_diagonal",
+    "H3_late_minus_early_choice_minus_stimulus_errors"
+  ],
+  "inference": {
+    "primary_tail": "greater",
+    "primary_sign_flips": 100000,
+    "primary_seed": 260601,
+    "family_alpha": 0.05,
+    "primary_correction": "holm",
+    "participant_bootstrap_repetitions": 10000,
+    "participant_bootstrap_seed": 260602,
+    "secondary_cluster_sign_flips": 5000,
+    "secondary_cluster_seed": 260603,
+    "secondary_family_alpha": 0.016666666666666666,
+    "cluster_forming_two_sided_p": 0.05,
+    "shuffle_repetitions": 20,
+    "shuffle_seed": 260604
+  },
+  "diagnostic_anchor_times_seconds": {
+    "stimulus": [-0.1, 0.15, 0.3],
+    "response": [-0.2, -0.1]
+  }
+}

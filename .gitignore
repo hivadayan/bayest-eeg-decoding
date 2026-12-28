@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+/results/verification/step12_reproduction/
+/results/verification/reproduction_check/

@@ -1,0 +1,4 @@
+ANALYSIS_CONFIG.json -text
+src/*.py -text
+results/** -text
+results/**/*.npz filter=lfs diff=lfs merge=lfs -text
