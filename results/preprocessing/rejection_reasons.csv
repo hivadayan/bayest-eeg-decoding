@@ -1,0 +1,13 @@
+lock,reason,trials
+response,accepted,63809
+response,before_stimulus,446
+response,eeg_amplitude,1218
+response,muscle,517
+response,ocular_amplitude,3697
+response,segment_edge_or_warmup,70
+stimulus,accepted,57026
+stimulus,decision_window,3127
+stimulus,eeg_amplitude,2001
+stimulus,muscle,960
+stimulus,ocular_amplitude,7084
+stimulus,segment_edge_or_warmup,79

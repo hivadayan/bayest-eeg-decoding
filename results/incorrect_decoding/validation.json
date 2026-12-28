@@ -1,0 +1,17 @@
+{
+  "participants": 33,
+  "frozen_trials": 50389,
+  "held_out_incorrect_trials": 5446,
+  "folds": 154,
+  "validated_score_archives": 132,
+  "primary_matched_pairs": 15115,
+  "primary_contributing_errors": 5108,
+  "primary_minimum_contributing_errors": 35,
+  "scoring_modes": [
+    "axis_difficulty",
+    "direction_difficulty",
+    "direction_difficulty_rt",
+    "unmatched"
+  ],
+  "refits": 0
+}
