@@ -1,0 +1,4 @@
+recording_id,log_rows,behavior_rows,clock_segments,observed_onsets,unresolved_onsets,primary_eligible,eligible_errors
+s17,2048,2048,1,2048,0,2015,217
+s30,2048,2048,1,1527,521,1519,382
+s31,2048,2048,2,1938,110,1886,131
