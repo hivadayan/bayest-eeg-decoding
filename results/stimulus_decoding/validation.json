@@ -1,0 +1,11 @@
+{
+  "participants": 33,
+  "trials": 50389,
+  "errors": 5446,
+  "real_fits": 33418,
+  "shuffle_fits": 15400,
+  "shuffle_auc_rows": 3300,
+  "retries_real": 0,
+  "retries_shuffle": 0,
+  "degenerate_training_score_fits": 0
+}
