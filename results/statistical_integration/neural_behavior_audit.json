@@ -1,0 +1,73 @@
+{
+  "participants": 33,
+  "trials": 50389,
+  "incorrect_trials": 5446,
+  "excluded_trials": 0,
+  "score_archives_checked": 66,
+  "models": {
+    "right_choice": {
+      "formula": "right_choice ~ stim_right_z + choice_right_z + signed_motion_z + log_rt_z + C(reference_direction) + block_z",
+      "method": "binomial_vb",
+      "attempts": [
+        {
+          "optimizer": "BFGS",
+          "converged": true,
+          "accepted": true,
+          "message": "Optimization terminated successfully.",
+          "iterations": 325,
+          "gradient_inf_norm": 8.283090106941265e-05,
+          "warnings": []
+        }
+      ],
+      "participant_intercept_sd": 0.23033242186568545,
+      "participant_log_sd": -1.4682317010581976,
+      "participant_log_sd_approx_sd": 0.13102101116917284
+    },
+    "incorrect": {
+      "formula": "incorrect ~ stim_objective_z + choice_objective_z + deviation_30 + log_rt_z + C(reference_direction) + block_z",
+      "method": "binomial_vb",
+      "attempts": [
+        {
+          "optimizer": "BFGS",
+          "converged": true,
+          "accepted": true,
+          "message": "Optimization terminated successfully.",
+          "iterations": 247,
+          "gradient_inf_norm": 8.473667227915975e-05,
+          "warnings": []
+        }
+      ],
+      "participant_intercept_sd": 0.6908413063516672,
+      "participant_log_sd": -0.3698451395469603,
+      "participant_log_sd_approx_sd": 0.12213184469979156
+    },
+    "log_rt": {
+      "formula": "log_rt ~ stim_objective_z + choice_reported_z + deviation_30 + correct + C(reference_direction) + block_z",
+      "method": "gaussian_mixed_ml",
+      "attempts": [
+        {
+          "optimizer": "lbfgs",
+          "converged": true,
+          "accepted": false,
+          "participant_intercept_variance": 0.0,
+          "warnings": [
+            "Random effects covariance is singular",
+            "The Hessian matrix at the estimated parameter values is not positive definite.",
+            "The MLE may be on the boundary of the parameter space.",
+            "The random effects covariance matrix is singular."
+          ]
+        },
+        {
+          "optimizer": "bfgs",
+          "converged": true,
+          "accepted": true,
+          "participant_intercept_variance": 0.022021373616787812,
+          "warnings": []
+        }
+      ],
+      "participant_intercept_sd": 0.14839600269814485,
+      "residual_sd": 0.2864350708031532,
+      "log_likelihood": -8599.37035557194
+    }
+  }
+}

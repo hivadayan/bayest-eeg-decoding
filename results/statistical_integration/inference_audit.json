@@ -1,0 +1,20 @@
+{
+  "participants": 33,
+  "folds": 154,
+  "primary_sign_flips": 100000,
+  "primary_seed": 260601,
+  "participant_bootstrap_repetitions": 10000,
+  "participant_bootstrap_seed": 260602,
+  "cluster_sign_flips": 5000,
+  "cluster_seed": 260603,
+  "cluster_maps_per_family": 6,
+  "cluster_forming_t_threshold": 2.0369333434601016,
+  "cluster_within_family_alpha": 0.016666666666666666,
+  "significant_clusters": {
+    "RQ1": 2,
+    "RQ2": 0,
+    "RQ3": 2
+  },
+  "h2_window_time_points": 52,
+  "h2_ordered_lag_pairs": 1020
+}
