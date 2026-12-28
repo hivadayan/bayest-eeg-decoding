@@ -1,0 +1,4 @@
+recording_id,source_row,onset_sample,nearest_fixation_log_difference_ms,fixation_verified
+s03,0,16530,1721.4636373400795,False
+s04,0,22718,2591.5029058044324,False
+s11,658,1087922,0.12092638871763484,True

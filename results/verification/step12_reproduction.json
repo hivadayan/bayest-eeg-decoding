@@ -1,0 +1,281 @@
+{
+  "status": "passed",
+  "raw_checks": {
+    "status_tables_reproduced": [
+      "s01",
+      "s17",
+      "s30",
+      "s31"
+    ],
+    "focused_log_tables_reproduced": [
+      "s17",
+      "s30",
+      "s31"
+    ],
+    "raw_preprocessing_and_model_refit_recording": "s01"
+  },
+  "all_epoch_archive_metadata_checked": 70,
+  "primary_full_cohort_validated": {
+    "participants": 33,
+    "trials": 50389,
+    "errors": 5446
+  },
+  "cohort_reruns": [
+    "inventory",
+    "behavior and fold construction",
+    "incorrect-trial decoding",
+    "statistical inference",
+    "neural-behavioral models"
+  ],
+  "reference_file_comparisons": [
+    {
+      "file": "results/metadata/inventory.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/metadata/trials.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/metadata/joint_counts.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/fold_summary.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/participant_feasibility.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/matched_pair_support.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/participant_contrasts.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/difficulty_behavior.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/correctness_behavior.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/participant_behavior.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/rt_retention.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/behavior/fold_assignments.csv",
+      "type": "sha256",
+      "sha256": "333769d6c763ac9656a61366d478a6554d080a3534dc6c7f834de7e2cde5cc14"
+    },
+    {
+      "file": "results/preprocessing/s01_trial_qc.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/preprocessing/s01_channel_qc.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/preprocessing/s01_clipping_intervals.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/preprocessing/s01_stimulus.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 0
+    },
+    {
+      "file": "results/preprocessing/s01_response.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 0
+    },
+    {
+      "file": "results/stimulus_decoding/s01/auc.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/stimulus_decoding/s01/shuffle.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/stimulus_decoding/s01/fit_audit.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/stimulus_decoding/s01/stimulus_scores.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/stimulus_decoding/s01/response_scores.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/choice_decoding/s01/auc.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/choice_decoding/s01/shuffle.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/choice_decoding/s01/fit_audit.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/choice_decoding/s01/stimulus_scores.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/choice_decoding/s01/response_scores.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/temporal_generalization/s01/stimulus_matrices.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/temporal_generalization/s01/response_matrices.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/temporal_generalization/s01/fit_audit.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/incorrect_decoding/pair_support.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/incorrect_decoding/paired_participant_auc.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/incorrect_decoding/paired_cohort_auc.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/incorrect_decoding/paired_participant_windows.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/incorrect_decoding/paired_window_summary.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/primary_tests.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/primary_participant_contrasts.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/component_estimates.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/clusters.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/primary_null.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-09
+    },
+    {
+      "file": "results/statistical_integration/cluster_null_maxima.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-09
+    },
+    {
+      "file": "results/statistical_integration/rq1_cluster_maps.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-09
+    },
+    {
+      "file": "results/statistical_integration/rq2_cluster_maps.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-09
+    },
+    {
+      "file": "results/statistical_integration/rq3_cluster_maps.npz",
+      "type": "npz_arrays",
+      "absolute_tolerance": 1e-09
+    },
+    {
+      "file": "results/statistical_integration/neural_behavior_trials.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/predictor_scaling.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/neural_behavior_excluded_trials.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-12
+    },
+    {
+      "file": "results/statistical_integration/neural_behavior_effects.csv",
+      "type": "csv",
+      "absolute_tolerance": 1e-07
+    }
+  ],
+  "report_figures_verified": [
+    "results/behavior/behavioral_performance.png",
+    "results/choice_decoding/paired_decoding_curves.png",
+    "results/temporal_generalization/temporal_generalization.png",
+    "results/incorrect_decoding/incorrect_decoding_curves.png",
+    "results/statistical_integration/time_resolved_cluster_results.png",
+    "results/statistical_integration/temporal_cluster_results.png"
+  ],
+  "scope": "Representative raw EEG preprocessing and decoder refits, plus full-cohort reruns from saved epoch and decoder outputs."
+}

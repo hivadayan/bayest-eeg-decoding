@@ -1,0 +1,5 @@
+recording_id,previous_segment_id,next_segment_id,previous_source_row,next_source_row,clock_offset_jump_s,previous_feedback_sample,next_fixation_sample,next_onset_sample,excluded_start_sample,excluded_stop_sample_exclusive
+s18,0,1,895,896,-46.99596562500005,1777745,1817369,1817626,1777746,1817369
+s25,0,1,1023,1024,-92.05015468750003,1582083,1599590,1599990,1582084,1599590
+s31,0,1,191,256,-226.0345234375,282950,287937,288326,282951,287937
+s32,0,1,511,512,-108.99524374999999,777542,799902,800588,777543,799902

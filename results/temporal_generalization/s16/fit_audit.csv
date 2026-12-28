@@ -1,0 +1,13 @@
+recording_id,alignment,target,fold,fit_count,retries,held_out_trials,max_prior_margin_difference,max_affine_margin_difference
+s16,stimulus,stimulus,0,153,0,500,0.0,7.105427357601002e-15
+s16,stimulus,choice,0,153,0,500,0.0,1.3766765505351941e-14
+s16,stimulus,stimulus,1,153,0,570,0.0,9.103828801926284e-15
+s16,stimulus,choice,1,153,0,570,0.0,7.771561172376096e-15
+s16,stimulus,stimulus,2,153,0,500,0.0,6.328271240363392e-15
+s16,stimulus,choice,2,153,0,500,0.0,8.215650382226158e-15
+s16,response,stimulus,0,64,0,500,0.0,7.771561172376096e-15
+s16,response,choice,0,64,0,500,0.0,9.325873406851315e-15
+s16,response,stimulus,1,64,0,570,0.0,5.995204332975845e-15
+s16,response,choice,1,64,0,570,0.0,6.994405055138486e-15
+s16,response,stimulus,2,64,0,500,0.0,7.549516567451064e-15
+s16,response,choice,2,64,0,500,0.0,7.993605777301127e-15

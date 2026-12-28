@@ -1,0 +1,13 @@
+{
+  "participants": 33,
+  "primary_trials": 50389,
+  "fits": 66836,
+  "retries": 0,
+  "primary_participant_matrices": 132,
+  "participant_matrices_including_sensitivity": 528,
+  "maximum_diagonal_auc_difference": 0.0,
+  "maximum_prior_margin_difference": 0.0,
+  "maximum_affine_margin_difference": 1.509903313490213e-14,
+  "response_window_time_points": 52,
+  "ordered_lag_pairs": 1020
+}
