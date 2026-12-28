@@ -4,13 +4,12 @@
 
 Run the scripts from the project root using Windows PowerShell. The verified environment used Python 3.12.10, MNE 1.13.2, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, statsmodels 0.15.0 and Matplotlib 3.11.2. The complete package list is in [requirements-lock.txt](requirements-lock.txt). The project `.venv` is machine-local. In a fresh workspace, create a Python 3.12 environment and install the pinned packages with `python -m pip install -r requirements-lock.txt` inside that environment.
 
-The original dataset is read in place. The dataset argument is the extracted `data` directory containing both `Data` and `EEG/raw`. On this machine, it is inside two same-named folders in the selected download. The [data dictionary](DATA_DICTIONARY.md) describes the source and derived fields. Preserve [ANALYSIS_CONFIG.json](ANALYSIS_CONFIG.json) and the [analysis specification](ANALYSIS_SPECIFICATION.md) alongside the code.
+The original dataset is read in place. Set `BAYEST_DATA` to the extracted `data` directory containing both `Data` and `EEG/raw`. The [data dictionary](DATA_DICTIONARY.md) describes the source and derived fields. Preserve [ANALYSIS_CONFIG.json](ANALYSIS_CONFIG.json) and the [analysis specification](ANALYSIS_SPECIFICATION.md) alongside the code.
 
 ```powershell
 $BayEstPython = '.\.venv\Scripts\python.exe'
-$BayEstBag = '2b9cbd24e50fad50_BayEst-Q7362_Q7362'
-$BayEstOuter = Join-Path 'C:\Users\Acer\Dropbox\PC\Downloads' $BayEstBag
-$BayEstData = Join-Path (Join-Path $BayEstOuter $BayEstBag) 'data'
+$BayEstData = $env:BAYEST_DATA
+if (-not $BayEstData) { throw 'Set BAYEST_DATA to the extracted BayEst data folder.' }
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
 
@@ -51,6 +50,7 @@ Invoke-BayEst src\decode_incorrect.py
 Invoke-BayEst src\infer_decoding.py
 Invoke-BayEst src\fit_neural_behavior.py
 Invoke-BayEst src\fit_neural_behavior_random_slopes.py
+Invoke-BayEst src\control_analyses.py --data $BayEstData
 ```
 
 Preprocessing and the stimulus, choice and temporal-generalization scripts accept `--resume` in the same workspace to reuse completed, verified participant checkpoints. The three decoder scripts also accept `--aggregate-only` when every participant checkpoint is available. The score checkpoint fingerprints include file metadata. If archived files were copied and their timestamps changed, rerun the dependent stages in the new workspace. The default commands above create fresh fits.
@@ -85,6 +85,10 @@ Invoke-BayEst src\fit_neural_behavior_random_slopes.py --trials (Join-Path $BayE
 | `results/statistical_integration/neural_behavior_random_slopes.csv` | Six follow-up estimates pooling slopes from all 33 participants. For right choice, the late score’s odds-ratio interval is 1.127–1.449 and the early score’s interval includes 1 |
 
 To move the final report with its figures, keep `FINAL_RESEARCH_REPORT.md`, this guide, supporting reports and the linked files at their existing relative paths. Git LFS stores the generated NumPy archives. Run `git lfs pull` after cloning if the archives were not downloaded during checkout. Checkpoint fingerprints include file timestamps, so use the rebuild commands on a new clone if a checkpoint fails validation.
+
+## Automated checks
+
+Run `python -B -m unittest discover -s tests -v` from the project root. [GitHub Actions](.github/workflows/tests.yml) runs the same suite on push and pull request. The suite uses synthetic inputs and the fold CSV to check labels, holdout blocks, matched AUC, incorrect-only scoring, temporal generalization, permutation inference, EOG boundaries and the scalp-pattern transform. CI uses no raw dataset or LFS archives. The full-cohort exploratory controls are documented separately. [Control analysis report](CONTROL_ANALYSES_REPORT.md)
 
 ## Final verification
 

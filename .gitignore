@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 /results/verification/step12_reproduction/
 /results/verification/reproduction_check/
+/results/control_analyses/s[0-9][0-9]/
+/results/control_analyses/eog_participant_auc.csv
+/results/control_analyses/choice_scalp_patterns.csv

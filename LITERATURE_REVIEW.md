@@ -1,6 +1,6 @@
 # Literature review — Temporal dynamics of perceptual decisions
 
-The provisional hypotheses and methodological considerations in this review informed the [final analysis specification](ANALYSIS_SPECIFICATION.md), established at Step 6 after behavioral feasibility assessment and before neural decoding.
+The provisional hypotheses and methodological considerations in this review informed the [analysis specification](ANALYSIS_SPECIFICATION.md). The publicly available history does not independently date the specification relative to neural decoding.
 
 ## Research context
 

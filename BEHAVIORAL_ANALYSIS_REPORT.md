@@ -65,7 +65,7 @@ Two participants fall below the joint-category criterion. Their trials remain av
 | s15 | 18 | 15 | Excluded (rare error category) |
 | s27 | 21 | 13 | Excluded (rare error category) |
 
-This leaves **33 participants, 50,389 trials and 5,446 incorrect trials** in the primary cohort for all three research questions. The inclusion decision was based on behavioral counts and fold feasibility before neural decoding.
+This leaves **33 participants, 50,389 trials and 5,446 incorrect trials** in the primary cohort for all three research questions. The inclusion rule uses behavioral counts and fold feasibility. The public history does not independently date this decision relative to neural decoding.
 
 ![Incorrect-trial class counts](results/behavior/incorrect_trial_balance.png)
 

@@ -51,9 +51,7 @@ Before each numbered step, obtain the user's approval for that step. After compl
 
 ## Preliminary dataset findings
 
-Dataset path:
-
-`C:\Users\Acer\Dropbox\PC\Downloads\2b9cbd24e50fad50_BayEst-Q7362_Q7362`
+Set `BAYEST_DATA` to the extracted dataset folder containing `Data` and `EEG`. See the [reproduction guide](REPRODUCIBILITY.md).
 
 - 36 BDF EEG recordings, 64 scalp EEG channels and eight additional recorded channels, plus the status channel.
 - Sampling rate of 1,024 Hz, matching behavioral TXT files and experimental source code.
@@ -120,7 +118,7 @@ Deliverable — cleaned, epoched EEG data and a quality-control report.
 
 ### Step 6 — Behavioral analysis, feasibility and hypothesis finalization
 
-Completed. See [Behavioral analysis report](BEHAVIORAL_ANALYSIS_REPORT.md), [Final analysis specification](ANALYSIS_SPECIFICATION.md) and [Analysis configuration](ANALYSIS_CONFIG.json). The frozen primary cohort contains 33 participants, 50,389 common stimulus- and response-locked trials, and 5,446 errors, with 5,108 errors contributing to matched incorrect-trial evaluation. Participants s15 and s27 have insufficient trials in one error category for the primary neural analysis and remain in the behavioral results. All 154 within-participant block-grouped folds passed validation. The three directional hypotheses, matched conditional ROC-AUC, model settings and statistical contrasts were specified before neural decoding.
+Completed. See [Behavioral analysis report](BEHAVIORAL_ANALYSIS_REPORT.md), [Analysis specification](ANALYSIS_SPECIFICATION.md) and [Analysis configuration](ANALYSIS_CONFIG.json). The fixed primary cohort contains 33 participants, 50,389 common stimulus- and response-locked trials, and 5,446 errors, with 5,108 errors contributing to matched incorrect-trial evaluation. Participants s15 and s27 have insufficient trials in one error category for the primary neural analysis and remain in the behavioral results. All 154 within-participant block-grouped folds passed validation. The public history records the analysis specification and outputs together, which leaves their original chronology independently unverified.
 
 - Analyze accuracy, reaction times, difficulty, reference orientation, response balance and participant-level variation.
 - Count usable trials in each of the four stimulus–choice combinations after synchronization and preprocessing. Assess feasible folds, effective trial counts and expected statistical precision for incorrect trials.
@@ -185,6 +183,8 @@ Deliverable — statistical results and interpretable effect estimates addressin
 ### Step 12 — Final interpretation and documentation
 
 Completed. The [final research report](FINAL_RESEARCH_REPORT.md) consolidates the methods, figures, results and interpretation. The [reproduction guide](REPRODUCIBILITY.md) records the verified environment, run order and comparison criteria. The closeout reproduced the exact fold checksum, regenerated the full-cohort downstream results, and verified a representative raw-to-decoding run for `s01`. The [verification record](results/verification/step12_reproduction.json) documents all 48 passing comparisons.
+
+Exploratory [EOG-only decoding and choice scalp maps](CONTROL_ANALYSES_REPORT.md) were added after the main analysis. The [data reuse notice](DATA_REUSE.md) separates the MIT code licence from the UQ data terms, and the [automated workflow](.github/workflows/tests.yml) runs the analysis tests without EEG archives.
 
 - Interpret the results in relation to the hypotheses and literature, distinguishing decodability from evidence of causal transformation.
 - Consolidate behavioral figures, decoding curves, temporal generalization matrices and incorrect-trial plots.

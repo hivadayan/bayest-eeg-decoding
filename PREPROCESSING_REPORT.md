@@ -99,12 +99,12 @@ The individual channel and trial QC tables are also available for each recording
 
 ## Reproduce
 
-From the project directory, with the verified Step 4 outputs in place, run:
+From the project directory, set `BAYEST_DATA` to the extracted folder containing `Data` and `EEG`, then run with the verified Step 4 outputs in place.
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
-.\.venv\Scripts\python.exe -B src\preprocess_eeg.py --data "C:\Users\Acer\Dropbox\PC\Downloads\2b9cbd24e50fad50_BayEst-Q7362_Q7362\2b9cbd24e50fad50_BayEst-Q7362_Q7362\data" --resume
+.\.venv\Scripts\python.exe -B src\preprocess_eeg.py --data $env:BAYEST_DATA --resume
 $env:MPLCONFIGDIR = Join-Path $env:TEMP 'codex-eeg-matplotlib'
 .\.venv\Scripts\python.exe -B src\validate_preprocessing.py
 ```

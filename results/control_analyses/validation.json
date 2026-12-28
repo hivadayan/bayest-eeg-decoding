@@ -1,0 +1,7 @@
+{
+  "participants": 33,
+  "trials": 50389,
+  "folds": 154,
+  "eog_fit_retries": 0,
+  "choice_pattern_held_out_score_atol": 1e-10
+}

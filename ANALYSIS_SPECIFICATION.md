@@ -1,6 +1,6 @@
 # Final research and statistical analysis specification
 
-This specification was finalized after behavioral and preprocessing feasibility checks and before training any neural decoder. The primary analyses use 33 participants and 50,389 matched stimulus- and response-locked trials, including 5,446 errors. The behavioral analysis report records the inclusion decisions and expected precision.
+This specification records the analysis settings used for the 33 participants and 50,389 matched stimulus- and response-locked trials, including 5,446 errors. The behavioral analysis report records the inclusion decisions and expected precision. The specification and outputs entered the public repository together. The public history therefore does not independently establish a pre-decoding timestamp, and this document is presented as an analysis specification rather than a public preregistration.
 
 ## 1. Research hypotheses and primary contrasts
 
@@ -93,7 +93,7 @@ Participants are the independent statistical unit. Give each of the 33 primary p
 - For secondary time-resolved curves and matrices, use participant-level sign-flip maximum cluster-mass tests with 5,000 random signs, seed 260603. Form clusters with adjacent samples (one dimension) or four-neighbor pixels (two dimensions) at the two-sided pointwise t threshold for p = 0.05. Above-chance maps use positive clusters of AUC minus 0.5. Paired target difference maps use both signs and absolute cluster mass. Take the maximum mass across the maps in each research-question family on each permutation, and use alpha = 0.05/3 for each of the three secondary families. The families comprise four all-trial diagonal curves and two paired differences (RQ1), four same-target matrices and two paired differences (RQ2), and four error-only diagonal curves and two paired differences (RQ3). Use identical participant signs across maps within a family.
 - The secondary clusters support effects across contiguous regions. Their edges provide descriptive timing information with uncertain onset and offset. [Maris and Oostenveld, 2007](https://doi.org/10.1016/j.jneumeth.2007.03.024) and [Sassenhagen and Draschkow, 2019](https://doi.org/10.1111/psyp.13335).
 
-The primary scalar tests avoid choosing time windows from the neural results. The directional hypotheses and secondary procedures are fixed by this specification before decoding.
+The primary scalar tests use the documented time windows, direction and procedures in this specification. Their chronology relative to the original decoding fits is independently unverified.
 
 ## 5. Statistical neural-behavioral integration
 
@@ -115,4 +115,4 @@ The neural-behavioral integration is a secondary predictive-association analysis
 
 Steps 7–10 will produce the independent time-resolved scores, same-target temporal matrices, matched error decoding, participant-level summaries and quality checks. Step 11 will execute the frozen statistical tests and neural-behavioral models. The scope of generalization is temporal within each participant, alignment and target.
 
-The machine-readable settings are saved in [ANALYSIS_CONFIG.json](ANALYSIS_CONFIG.json). The primary sample, time windows, folds, nuisance controls and model choice are frozen before training. Any subsequent revision requires documentation of its reason and consideration of whether it is exploratory or confirmatory.
+The machine-readable settings are saved in [ANALYSIS_CONFIG.json](ANALYSIS_CONFIG.json). The fold-file checksum lets readers verify the fixed input used by the code. Later exploratory controls and their interpretation are documented separately.

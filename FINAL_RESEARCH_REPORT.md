@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We reanalyzed BayEst-01 scalp EEG to compare the time courses and temporal stability of information about objective motion and reported choice. Independent, L2-regularized logistic regressions were evaluated on held-out blocks from 33 participants and 50,389 trials. Relative choice decodability increased from 100–200 ms after motion onset to 150–50 ms before the keypress on all trials (+0.0424 AUC, Holm-adjusted p = 0.000090) and on incorrect trials (+0.0457 AUC, adjusted p = 0.00274). The early intervals were compatible with equal stimulus and choice decodability. Choice had higher across-time AUC before the response, but the prespecified stability contrast accounting for same-time performance pointed opposite to the predicted choice advantage (−0.0041 AUC, adjusted one-sided p = 0.99117). These results identify a growing pre-response advantage for decoding the reported choice, with decision-related processing and motor preparation both plausible contributors.
+We reanalyzed BayEst-01 scalp EEG to compare the time courses and temporal stability of information about objective motion and reported choice. Independent, L2-regularized logistic regressions were evaluated on held-out blocks from 33 participants and 50,389 trials. Relative choice decodability increased from 100–200 ms after motion onset to 150–50 ms before the keypress on all trials (+0.0424 AUC, Holm-adjusted p = 0.000090) and on incorrect trials (+0.0457 AUC, adjusted p = 0.00274). The early intervals were compatible with equal stimulus and choice decodability. Choice had higher across-time AUC before the response, but the stability contrast accounting for same-time performance pointed opposite to the predicted choice advantage (−0.0041 AUC, adjusted one-sided p = 0.99117). These results identify a growing pre-response advantage for decoding the reported choice, with decision-related processing and motor preparation both plausible contributors.
 
 ## Research questions
 
@@ -17,6 +17,8 @@ Evidence-accumulation models provide a framework for understanding how sensory i
 ### Data and sample selection
 
 BayEst-01 recorded EEG and behavior from 36 adults making visual-motion judgments. Participants reported whether dot motion deviated clockwise or counterclockwise from a line criterion. We encoded objective direction from the sign of the experimental deviation and reported choice from the response, using left and right as the two class labels. [Rangelov, Mattingley and Lloyd, 2024, BayEst-01](https://doi.org/10.48610/1519e3c) · [UQ dataset description and reuse acknowledgement](https://rdm.uq.edu.au/files/c083a24d-77f9-4c42-832c-37538a6f2dc8)
+
+**What the stimulus label measures.** It is the experimenter-assigned side of the motion deviation relative to the trial’s reference line. The sign of `diffOri` puts −30° and −15° in one class and +15° and +30° in the other. The label collapses the magnitude and reference direction into a binary category. It therefore captures relative direction, with magnitude and reference handled separately in matching. It is not a measure of absolute screen motion, trial-by-trial evidence strength, what the participant perceived, or whether the participant was correct. Weak stimulus decoding leaves open whether the EEG encoded those other aspects of the stimulus.
 
 | Selection stage | Recordings | Trials | Incorrect trials |
 | --- | ---: | ---: | ---: |
@@ -38,7 +40,7 @@ For incorrect-only evaluation, the two decoders used the same held-out pairs, ma
 
 ### Statistical analysis
 
-The primary windows and contrast directions were fixed before neural decoding. H1 and H3 compare the early-to-late change in choice minus stimulus AUC. H2 compares the two targets’ across-time AUC loss relative to their same-time endpoints, using 1,020 ordered pairs with 40–100 ms lags inside the −250 to −50 ms response window. We weighted participants equally, computed 95% percentile bootstrap intervals from 10,000 resamples, and tested each positive-direction contrast with 100,000 participant sign flips. Holm correction covered all three primary tests. Secondary cluster tests used 5,000 sign patterns, maximum cluster mass across six maps within each research question, and a 0.05/3 threshold across families. [Detailed inference methods](STATISTICAL_INTEGRATION_REPORT.md) · [Maris and Oostenveld, 2007](https://www.sciencedirect.com/science/article/abs/pii/S0165027007001707)
+The analysis specification documents the windows and contrast directions used here. The specification and outputs were imported into the public repository together, so the public Git dates do not show whether the specification preceded the original decoder fits. The fold-file checksum verifies the analysis input. It cannot date the analysis decisions. H1 and H3 compare the early-to-late change in choice minus stimulus AUC. H2 compares the two targets’ across-time AUC loss relative to their same-time endpoints, using 1,020 ordered pairs with 40–100 ms lags inside the −250 to −50 ms response window. We weighted participants equally, computed 95% percentile bootstrap intervals from 10,000 resamples, and tested each positive-direction contrast with 100,000 participant sign flips. Holm correction covered all three primary tests. Secondary cluster tests used 5,000 sign patterns, maximum cluster mass across six maps within each research question, and a 0.05/3 threshold across families. [Analysis specification](ANALYSIS_SPECIFICATION.md) · [Detailed inference methods](STATISTICAL_INTEGRATION_REPORT.md) · [Maris and Oostenveld, 2007](https://www.sciencedirect.com/science/article/abs/pii/S0165027007001707)
 
 ## Results
 
@@ -64,7 +66,7 @@ Primary-cohort pooled accuracy was 89.19%. In the 35-recording common-epoch samp
 
 *Figure 2. Matched AUC curves and paired choice-minus-stimulus differences on all trials. Intervals are participant-bootstrap summaries.*
 
-**RQ2.** Across selected time pairs, choice AUC averaged 0.5258 [0.5126, 0.5411] and stimulus AUC averaged 0.5059 [0.4968, 0.5138]. Relative to the pair-matched same-time baseline, choice dropped 0.0059 AUC and stimulus dropped 0.0018. The prespecified contrast therefore favored a smaller drop for the stimulus decoder, opposite to H2. The stimulus same-time interval included chance, which limits what its smaller drop says about the stability of stimulus information. The two targets’ same-time matrix scores reproduced the preceding time-resolved results. [Temporal generalization report](TEMPORAL_GENERALIZATION_REPORT.md)
+**RQ2.** Across selected time pairs, choice AUC averaged 0.5258 [0.5126, 0.5411] and stimulus AUC averaged 0.5059 [0.4968, 0.5138]. Relative to the pair-matched same-time baseline, choice dropped 0.0059 AUC and stimulus dropped 0.0018. The contrast therefore favored a smaller drop for the stimulus decoder, opposite to H2. The stimulus same-time interval included chance, which limits what its smaller drop says about the stability of stimulus information. The two targets’ same-time matrix scores reproduced the preceding time-resolved results. [Temporal generalization report](TEMPORAL_GENERALIZATION_REPORT.md)
 
 ![Stimulus and choice temporal generalization matrices](results/temporal_generalization/temporal_generalization.png)
 
@@ -74,13 +76,21 @@ Primary-cohort pooled accuracy was 89.19%. In the 35-recording common-epoch samp
 
 ![Stimulus and choice decoding on held-out incorrect trials](results/incorrect_decoding/incorrect_decoding_curves.png)
 
-*Figure 4. Matched AUC and paired differences on incorrect trials. Vertical shading identifies the prespecified early and late windows.*
+*Figure 4. Matched AUC and paired differences on incorrect trials. Vertical shading identifies the early and late analysis windows.*
 
 Four response-locked clusters survived correction, two on all trials and two on incorrect trials. In each trial set, one cluster showed choice above chance and one showed choice above stimulus. Their descriptive spans began 133–156 ms before the keypress and extended to the final available sample, approximately 51 ms before the keypress. The stimulus-locked curves and the temporal generalization matrices yielded zero corrected clusters. [Corrected time-resolved results](results/statistical_integration/time_resolved_cluster_results.png) · [Temporal generalization t maps](results/statistical_integration/temporal_cluster_results.png) · [Cluster table](results/statistical_integration/clusters.csv)
 
 ### Secondary neural–behavioral associations
 
 The planned models used a common neural slope across participants. A follow-up analysis fit separate slopes for each of the 33 participants across the same 50,389 trials and pooled them with a random-effects model. Per standard deviation, the late right-oriented choice score was associated with higher odds of reporting right (odds ratio 1.278, 95% confidence interval 1.127–1.449). When aligned to objective motion, the late score was associated with lower odds of error (0.765, 0.671–0.872). Early stimulus intervals included 1 for both binary outcomes, and both neural intervals for log reaction time included zero. These secondary results use the participant-varying intervals. [Models, covariates and intervals](STATISTICAL_INTEGRATION_REPORT.md)
+
+### Exploratory eye-movement and motor-preparation controls
+
+On the same trials and held-out folds, the two bipolar eye signals yielded late choice AUC of 0.5086 [0.4933, 0.5236], versus scalp EEG AUC of 0.5480 [0.5302, 0.5693]. The paired difference was 0.0394 [0.0156, 0.0673]. The measured eye channels did not reproduce the late choice advantage, although residual ocular contributions remain possible. The late choice map shows a negative left-central region alongside broader asymmetries. The central C3–C4 contrast was −0.635 µV per score SD [−0.927, −0.370]. This shape is compatible with a contribution from motor preparation under the fixed arrow-key mapping. The maps cannot separate choice from motor preparation or establish where the signal originated. These controls are exploratory. [Full control analysis and eye-only curves](CONTROL_ANALYSES_REPORT.md)
+
+![Early and late choice-decoder scalp activation patterns](results/control_analyses/choice_scalp_maps.png)
+
+*Figure 5. Forward patterns for the right-oriented choice decoder. White circles mark C3 and C4. Both maps use the same voltage scale.*
 
 ## Discussion
 
@@ -94,7 +104,7 @@ Timing is limited by the causal filter’s frequency-dependent phase delay and t
 
 ## Conclusion and reproducibility
 
-Reported-choice information gained a relative decoding advantage as participants approached the keypress, on all trials and on incorrect trials. The early comparisons were inconclusive for stimulus dominance. Under the prespecified stability measure, the analysis did not support more temporally stable choice decoding. The combined evidence is strongest for increasing choice decodability before the response.
+Reported-choice information gained a relative decoding advantage as participants approached the keypress, on all trials and on incorrect trials. The early comparisons were inconclusive for stimulus dominance. Under the documented stability measure, the analysis did not support more temporally stable choice decoding. The combined evidence is strongest for increasing choice decodability before the response.
 
 - [Reproduction guide and verification record](REPRODUCIBILITY.md)
 - [Primary numerical results](results/statistical_integration/primary_tests.csv)

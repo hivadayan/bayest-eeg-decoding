@@ -56,6 +56,6 @@ The dataset notes flag missing triggers in early s04 blocks, dropped frames in s
 
 From the project directory, run the following command using the inner data folder in the downloaded dataset.
 
-    .\.venv\Scripts\python.exe src\inspect_metadata.py --data "C:\Users\Acer\Dropbox\PC\Downloads\2b9cbd24e50fad50_BayEst-Q7362_Q7362\2b9cbd24e50fad50_BayEst-Q7362_Q7362\data"
+    .\.venv\Scripts\python.exe src\inspect_metadata.py --data $env:BAYEST_DATA
 
-The Step 3 behavior_eligible flag covers behavioral checks. The final primary_eligible flag incorporates Step 4 synchronization and timing exclusions. EEG artifact rejection remains pending.
+Set `BAYEST_DATA` to the extracted folder containing `Data` and `EEG`. The Step 3 `behavior_eligible` flag covers behavioral checks. The Step 4 `primary_eligible` flag incorporates synchronization and timing exclusions. Step 5 stores artifact-rejection decisions separately.
