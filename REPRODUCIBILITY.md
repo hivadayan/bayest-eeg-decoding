@@ -2,7 +2,7 @@
 
 ## Inputs and environment
 
-Run the scripts from the project root using Windows PowerShell. The verified environment used Python 3.12.10, MNE 1.13.2, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, statsmodels 0.15.0 and Matplotlib 3.11.2. The complete package list is in [requirements-lock.txt](requirements-lock.txt). The project `.venv` is machine-local. In a fresh workspace, create a Python 3.12 environment and install the pinned packages with `python -m pip install -r requirements-lock.txt` inside that environment.
+Run the scripts from the project root. The PowerShell examples below use the original Windows setup with Python 3.12.10, MNE 1.13.2, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, statsmodels 0.15.0 and Matplotlib 3.11.2. Create a fresh Python 3.12 environment and run `python -m pip install -r requirements-lock.txt` inside it. The [lockfile](requirements-lock.txt) selects the terminal packages for the host operating system. On Linux, activate the environment with `source .venv/bin/activate` and invoke the scripts with `python -B`.
 
 The original dataset is read in place. Set `BAYEST_DATA` to the extracted `data` directory containing both `Data` and `EEG/raw`. The [data dictionary](DATA_DICTIONARY.md) describes the source and derived fields. Preserve [ANALYSIS_CONFIG.json](ANALYSIS_CONFIG.json) and the [analysis specification](ANALYSIS_SPECIFICATION.md) alongside the code.
 
@@ -54,6 +54,8 @@ Invoke-BayEst src\control_analyses.py --data $BayEstData
 ```
 
 Preprocessing and the stimulus, choice and temporal-generalization scripts accept `--resume` to reuse completed, verified participant checkpoints. The three decoder scripts also accept `--aggregate-only` when every participant checkpoint is available. Decoder checkpoints use file contents to verify their inputs across checkouts. The default commands above create fresh fits.
+
+Temporal generalization and choice scalp-pattern refits compare held-out margins against archived scores with an absolute tolerance of `5e-4` for platform differences in the optimizer. Temporal generalization uses the validated archived margins on the same-time diagonal to preserve rankings and ties. The affine projection check within each fit uses `1e-8` in score units. Checks of the archived diagonal AUC use `1e-12` in AUC units.
 
 ## Regenerate final results from saved decoder outputs
 

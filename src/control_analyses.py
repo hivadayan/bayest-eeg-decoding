@@ -13,12 +13,12 @@ from sklearn.preprocessing import StandardScaler
 import decode_choice as choice
 import decode_stimulus as decoder
 from preprocess_eeg import EOG_CHANNELS, ORIGINAL_HZ, WARMUP, WINDOWS, build_filters, filter_state
+from temporal_generalization import REFIT_SCORE_ATOL
 
 
 TARGETS = ("stimulus", "choice")
 WINDOW_NAMES = {"stimulus": "early", "response": "late"}
 ANCHOR_FIELDS = {"stimulus": "onset_sample", "response": "estimated_response_sample"}
-ATOL = 1e-10
 
 
 def extract_eog(raw, spans, rows):
@@ -116,7 +116,7 @@ def scalp_pattern(data, rows, alignment, config, saved_scores):
         for t in selected:
             train_raw, train_x, test_x = features(data, t, train, test)
             held, model, _ = decoder.fit_scores(train_x, test_x, reported[train], weights, config["model"])
-            np.testing.assert_allclose(held, saved_scores[test, t], atol=ATOL, rtol=0)
+            np.testing.assert_allclose(held, saved_scores[test, t], atol=REFIT_SCORE_ATOL, rtol=0)
             patterns.append(activation_pattern(train_raw, model.decision_function(train_x)))
     return np.mean(patterns, axis=0)
 
@@ -197,7 +197,7 @@ def summarize(args, config, grouped):
     (args.output / "validation.json").write_text(json.dumps({"participants": len(names), "trials": trials,
         "folds": sum(part.fold.nunique() for part in grouped.values()),
         "eog_fit_retries": sum(audit["eog_fit_retries"] for audit in audits),
-        "choice_pattern_held_out_score_atol": ATOL}, indent=2) + "\n", encoding="utf-8", newline="\n")
+        "choice_pattern_held_out_score_atol": REFIT_SCORE_ATOL}, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(window_table.to_string(index=False), lateral.to_string(index=False), sep="\n", flush=True)
 
 
