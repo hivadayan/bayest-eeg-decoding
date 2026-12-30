@@ -1,7 +1,9 @@
 """Synthetic and metadata checks that run without downloading EEG archives."""
 
 import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -51,6 +53,17 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(manifest.recording_id.nunique(), 33)
         self.assertEqual(manifest.error.sum(), 5446)
         self.assertEqual(set(manifest.diffOri), {-30, -15, 15, 30})
+
+    def test_checkpoint_signature_uses_content_not_checkout_time(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "epochs.npz"
+            path.write_bytes(b"original")
+            expected = decoder.input_signature(b"config", [path])
+            os.utime(path, ns=(1_700_000_000_000_000_000, 1_700_000_000_000_000_000))
+            self.assertEqual(expected, decoder.input_signature(b"config", [path]))
+            path.write_bytes(b"modified")
+            os.utime(path, ns=(1_700_000_000_000_000_000, 1_700_000_000_000_000_000))
+            self.assertNotEqual(expected, decoder.input_signature(b"config", [path]))
 
     def test_forward_pattern_tracks_score_direction_and_units(self):
         raw = np.array([[-2., 2.], [0., -4.], [2., 2.]])

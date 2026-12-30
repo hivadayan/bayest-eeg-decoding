@@ -10,14 +10,14 @@ Of the 5,446 available incorrect trials, 5,108 contributed at least one comparis
 
 ## What we found
 
-Each prespecified window contains 26 samples on the 256 Hz grid. The early window is aligned to motion onset. The late window is aligned to the estimated keypress.
+Each planned window contains 26 samples on the 256 Hz grid. The early window is aligned to motion onset. The late window is aligned to the estimated keypress.
 
 | Window | Objective motion AUC | Reported choice AUC | Choice minus stimulus AUC |
 | --- | ---: | ---: | ---: |
 | Early, 100–200 ms after motion onset | 0.4935 [0.4710, 0.5159] | 0.4928 [0.4690, 0.5156] | −0.0008 [−0.0147, 0.0138] |
 | Late, 150–50 ms before the keypress | 0.5137 [0.4913, 0.5343] | 0.5587 [0.5320, 0.5861] | +0.0450 [0.0208, 0.0730] |
 
-The prespecified H3 contrast, the late choice advantage minus the early choice advantage, was **+0.0457 AUC** (descriptive 95% interval **+0.0184 to +0.0761**). The pattern is consistent with increasing relative choice decodability as the response approaches. Both early target intervals include chance, and the early choice-minus-stimulus interval includes zero. A crossover would require clear early stimulus dominance as well as late choice dominance. The late choice interval is above 0.5, while the late stimulus interval includes 0.5.
+The planned H3 contrast, the late choice advantage minus the early choice advantage, was **+0.0457 AUC** (descriptive 95% interval **+0.0184 to +0.0761**). The pattern is consistent with increasing relative choice decodability as the response approaches. Both early target intervals include chance, and the early choice-minus-stimulus interval includes zero. A crossover would require clear early stimulus dominance as well as late choice dominance. The late choice interval is above 0.5, while the late stimulus interval includes 0.5.
 
 The all-trial conditional comparison in Step 8 showed a similar descriptive increase of +0.0424 AUC. This comparison is descriptive because the two analyses use different scoring rules and overlapping trials. The error-only result compares predictive information from two different models. Choice-related decoding close to the keypress may also include motor preparation because the response keys were fixed. Formal hypothesis tests, multiple-comparison correction and cluster tests are scheduled for Step 11.
 

@@ -53,7 +53,7 @@ Invoke-BayEst src\fit_neural_behavior_random_slopes.py
 Invoke-BayEst src\control_analyses.py --data $BayEstData
 ```
 
-Preprocessing and the stimulus, choice and temporal-generalization scripts accept `--resume` in the same workspace to reuse completed, verified participant checkpoints. The three decoder scripts also accept `--aggregate-only` when every participant checkpoint is available. The score checkpoint fingerprints include file metadata. If archived files were copied and their timestamps changed, rerun the dependent stages in the new workspace. The default commands above create fresh fits.
+Preprocessing and the stimulus, choice and temporal-generalization scripts accept `--resume` to reuse completed, verified participant checkpoints. The three decoder scripts also accept `--aggregate-only` when every participant checkpoint is available. Decoder checkpoints use file contents to verify their inputs across checkouts. The default commands above create fresh fits.
 
 ## Regenerate final results from saved decoder outputs
 
@@ -84,7 +84,7 @@ Invoke-BayEst src\fit_neural_behavior_random_slopes.py --trials (Join-Path $BayE
 | `results/statistical_integration/neural_behavior_audit.json` | Three original random-intercept models using all 50,389 trials |
 | `results/statistical_integration/neural_behavior_random_slopes.csv` | Six follow-up estimates pooling slopes from all 33 participants. For right choice, the late score’s odds-ratio interval is 1.127–1.449 and the early score’s interval includes 1 |
 
-To move the final report with its figures, keep `FINAL_RESEARCH_REPORT.md`, this guide, supporting reports and the linked files at their existing relative paths. Git LFS stores the generated NumPy archives. Run `git lfs pull` after cloning if the archives were not downloaded during checkout. Checkpoint fingerprints include file timestamps, so use the rebuild commands on a new clone if a checkpoint fails validation.
+To move the final report with its figures, keep `FINAL_RESEARCH_REPORT.md`, this guide, supporting reports and the linked files at their existing relative paths. Git LFS stores the generated NumPy archives. Run `git lfs pull` after cloning if the archives were not downloaded during checkout.
 
 ## Automated checks
 

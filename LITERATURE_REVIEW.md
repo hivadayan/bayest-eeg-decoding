@@ -12,11 +12,11 @@ BayEst-01 contains EEG and behavioral data from a visual motion discrimination t
 
 ### RQ1 — Sensory-to-decision transformation
 
-Estimate independent time-resolved stimulus and choice decoding curves. A possible hypothesis is that stimulus information becomes detectable earlier than choice information. Test a prespecified paired temporal contrast, accounting for differing signal strength and uncertainty. Onset of significance alone does not establish a difference in onset. Choice and stimulus are strongly correlated, so use joint-label balancing and conditional evaluation where counts permit. Choice decoding may include motor preparation with the fixed key mapping. [O'Connell et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6215147/) · [Grootswagers, Wardle and Carlson, 2017](https://doi.org/10.1162/jocn_a_01068)
+Estimate independent time-resolved stimulus and choice decoding curves. A possible hypothesis is that stimulus information becomes detectable earlier than choice information. Test a planned paired temporal contrast, accounting for differing signal strength and uncertainty. Onset of significance alone does not establish a difference in onset. Choice and stimulus are strongly correlated, so use joint-label balancing and conditional evaluation where counts permit. Choice decoding may include motor preparation with the fixed key mapping. [O'Connell et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6215147/) · [Grootswagers, Wardle and Carlson, 2017](https://doi.org/10.1162/jocn_a_01068)
 
 ### RQ2 — Temporal generalization
 
-Train each decoder at one time and test its predictions at other times on held-out trials. A broad region of above-chance off-diagonal performance can indicate a reusable discriminative pattern. A narrow diagonal can indicate changing patterns, with sensitivity also affected by signal strength and noise. Compare prespecified off-diagonal summaries alongside diagonal performance. The prediction of more sustained choice patterns is provisional. [King and Dehaene, 2014](https://doi.org/10.1016/j.tics.2014.01.002)
+Train each decoder at one time and test its predictions at other times on held-out trials. A broad region of above-chance off-diagonal performance can indicate a reusable discriminative pattern. A narrow diagonal can indicate changing patterns, with sensitivity also affected by signal strength and noise. Compare planned off-diagonal summaries alongside diagonal performance. The prediction of more sustained choice patterns is provisional. [King and Dehaene, 2014](https://doi.org/10.1016/j.tics.2014.01.002)
 
 ### RQ3 — Incorrect decisions
 

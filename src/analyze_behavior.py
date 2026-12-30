@@ -296,7 +296,8 @@ def main():
     feasibility = pd.DataFrame(feasibility)
     assigned = pd.concat(fold_tables, ignore_index=True)
     feasibility.to_csv(output / "participant_feasibility.csv", index=False)
-    assigned.to_csv(output / "fold_assignments.csv", index=False)
+    # Preserve the checksummed manifest's line endings on every platform.
+    assigned.to_csv(output / "fold_assignments.csv", index=False, lineterminator="\r\n")
     pd.DataFrame(fold_summary).to_csv(output / "fold_summary.csv", index=False)
     common[columns].to_csv(output / "common_trials.csv", index=False)
     supports = assess_matched_support(assigned)

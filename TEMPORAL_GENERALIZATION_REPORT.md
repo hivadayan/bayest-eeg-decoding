@@ -12,7 +12,7 @@ For the primary score, objective-motion trials were compared within the same hel
 
 ## How we compared stability
 
-The prespecified response-locked window from −250 to −50 ms contained 52 samples. The analysis compared all 1,020 ordered train–test pairs separated by 40 to 100 ms within that window. For each pair, we subtracted the average of its two same-time AUCs from its across-time AUC. The average of those differences is `G`. A less negative `G` means a smaller loss in decoding performance when moving between times. The participant-level choice stability contrast is `G_choice − G_stimulus`.
+The planned response-locked window from −250 to −50 ms contained 52 samples. The analysis compared all 1,020 ordered train–test pairs separated by 40 to 100 ms within that window. For each pair, we subtracted the average of its two same-time AUCs from its across-time AUC. The average of those differences is `G`. A less negative `G` means a smaller loss in decoding performance when moving between times. The participant-level choice stability contrast is `G_choice − G_stimulus`.
 
 The 95% descriptive intervals resample participants 10,000 times and preserve the stimulus–choice pairing. The frozen interpretation rule requires the lower interval bounds for both same-time AUC means and the across-time choice AUC mean to exceed 0.5 before interpreting a positive contrast as greater choice stability. A decoder starting near chance has little performance available to lose across time. The project schedules formal tests and multiple-comparison correction in Step 11.
 
@@ -25,7 +25,7 @@ The 95% descriptive intervals resample participants 10,000 times and preserve th
 | Across-time AUC at 40–100 ms lags | 0.5059 [0.4968, 0.5138] | 0.5258 [0.5126, 0.5411] |
 | Change from the pair-matched same-time baseline (`G`) | −0.0018 [−0.0045, 0.0009] | −0.0059 [−0.0101, −0.0019] |
 
-The paired stability contrast was **−0.0041 AUC** (descriptive 95% interval **−0.0073 to −0.0010**). Choice was more decodable across time in absolute terms. It also showed a larger drop from its own same-time baseline, so the prespecified estimate points in the opposite direction from H2. The same-time objective-motion interval includes 0.5, which limits what its smaller drop tells us about the stability of a stimulus representation. The fixed key mapping also means that pre-response choice decoding may include motor preparation.
+The paired stability contrast was **−0.0041 AUC** (descriptive 95% interval **−0.0073 to −0.0010**). Choice was more decodable across time in absolute terms. It also showed a larger drop from its own same-time baseline, so the planned estimate points in the opposite direction from H2. The same-time objective-motion interval includes 0.5, which limits what its smaller drop tells us about the stability of a stimulus representation. The fixed key mapping also means that pre-response choice decoding may include motor preparation.
 
 The estimated contrast was negative when matching on full reference direction and difficulty (−0.0042), when additionally matching on reaction-time group (−0.0040), and when conditioning only on the other label (−0.0043). Each descriptive interval remained below zero. The stimulus-locked cohort maps were mostly near 0.5, while the response-locked choice map showed a broader region of higher AUC near the response. The maps are descriptive. Their cluster-level tests are part of Step 11.
 

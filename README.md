@@ -6,7 +6,7 @@ The relative choice-decoding advantage increased as the response approached, bot
 
 - [Final research report](FINAL_RESEARCH_REPORT.md)
 - [Reproduction guide](REPRODUCIBILITY.md)
-- [Frozen analysis specification](ANALYSIS_SPECIFICATION.md)
+- [Analysis specification](ANALYSIS_SPECIFICATION.md)
 - [Exploratory eye-electrode and scalp-pattern controls](CONTROL_ANALYSES_REPORT.md)
 - [Project tracker and supporting analyses](PROJECT_PLAN.md)
 

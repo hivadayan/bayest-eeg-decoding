@@ -4,7 +4,7 @@
 
 The objective left-versus-right motion decoder was evaluated on 50,389 held-out trials from 33 participants, including 5,446 incorrect decisions. The same trial identities were used for stimulus-locked and response-locked EEG. Each participant contributed equally to the reported cohort means.
 
-| Prespecified window | Mean matched conditional AUC | Descriptive 95% participant-bootstrap interval |
+| Planned window | Mean matched conditional AUC | Descriptive 95% participant-bootstrap interval |
 | --- | ---: | ---: |
 | 100–200 ms after motion onset | 0.5012 | 0.4914–0.5111 |
 | 150–50 ms before the estimated response | 0.5112 | 0.4999–0.5215 |
@@ -13,7 +13,7 @@ An AUC of 0.5 corresponds to chance ordering of left and right trials. Early sti
 
 ![Held-out stimulus decoding curves](results/stimulus_decoding/stimulus_decoding_curves.png)
 
-The curves cover the complete 153-point stimulus grid and 64-point response grid. The shaded uncertainty bands are pointwise participant-bootstrap intervals. They provide descriptive uncertainty across participants and have no across-time correction. The shaded time windows indicate the prespecified early and late summaries.
+The curves cover the complete 153-point stimulus grid and 64-point response grid. The shaded uncertainty bands are pointwise participant-bootstrap intervals. They provide descriptive uncertainty across participants and have no across-time correction. The shaded time windows indicate the planned early and late summaries.
 
 ## Training and scoring
 
@@ -21,7 +21,7 @@ For each participant and alignment, fit a separate L2 logistic regression model 
 
 For the primary score, compare opposing stimulus labels within the same test fold, reported choice, reference line axis and absolute motion deviation. Assign half credit to ties. Pool pair credits and counts across folds within each reported choice, then give left and right choices equal weight. This controls the reported choice and the matched nuisance variables in the evaluation. All scores come from held-out trials. A comparison between scores from different fitted folds never enters AUC.
 
-The same held-out scores supplied three prespecified sensitivity analyses.
+The same held-out scores supplied three planned sensitivity analyses.
 
 | Evaluation strata in addition to fold and reported choice | Early AUC | Late AUC |
 | --- | ---: | ---: |

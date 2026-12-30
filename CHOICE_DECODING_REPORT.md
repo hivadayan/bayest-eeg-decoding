@@ -4,12 +4,12 @@
 
 The reported left-versus-right choice decoder used the same held-out trials as the objective stimulus decoder. Both analyses cover 50,389 trials from 33 participants, including 5,446 incorrect decisions, with the same 154 block-grouped folds.
 
-| Prespecified window | Stimulus AUC | Choice AUC | Choice minus stimulus AUC (descriptive 95% interval) |
+| Planned window | Stimulus AUC | Choice AUC | Choice minus stimulus AUC (descriptive 95% interval) |
 | --- | ---: | ---: | ---: |
 | 100–200 ms after motion onset | 0.5012 | 0.4955 | −0.0057 (−0.0161 to +0.0044) |
 | 150–50 ms before the estimated response | 0.5112 | 0.5480 | +0.0368 (+0.0179 to +0.0604) |
 
-The relative choice advantage increased by **0.0424 AUC units** from the early to the late window, with a descriptive paired participant-bootstrap 95% interval of +0.0231 to +0.0656. The early difference interval includes zero, so the results support describing an increase in relative choice decodability as a descriptive pattern. A clear early stimulus advantage remains uncertain. The prespecified hypothesis tests and multiplicity correction are scheduled for Step 11.
+The relative choice advantage increased by **0.0424 AUC units** from the early to the late window, with a descriptive paired participant-bootstrap 95% interval of +0.0231 to +0.0656. The early difference interval includes zero, so the results support describing an increase in relative choice decodability as a descriptive pattern. A clear early stimulus advantage remains uncertain. The planned hypothesis tests and multiplicity correction are scheduled for Step 11.
 
 The late choice AUC interval was 0.5302–0.5693. EEG close to the keypress can contain response preparation activity under the fixed key mapping. The decoder measures information about the reported response, which may reflect both decision and motor activity.
 
@@ -23,7 +23,7 @@ At each time point and for each participant, alignment and fold, independently f
 
 Evaluate choice using matched conditional ROC-AUC. Compare opposing choice labels within the same test fold, objective stimulus label, reference axis and difficulty. Pool pair credits and counts within each objective stimulus label, then average the two conditional AUCs with equal weight. The stimulus and choice metrics therefore answer complementary questions on the same underlying trial sets. Their matching rules can select different trial pairs.
 
-The three prespecified sensitivity scorings used the same model fits and saved scores.
+The three planned sensitivity scorings used the same model fits and saved scores.
 
 | Matching variables in addition to fold and conditioning label | Early choice AUC | Late choice AUC | Early-to-late change in choice advantage |
 | --- | ---: | ---: | ---: |

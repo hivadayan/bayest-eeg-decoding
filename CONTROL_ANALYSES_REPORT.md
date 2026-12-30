@@ -32,3 +32,5 @@ The late pattern has a left-central negative region and a broader right-anterior
 - [Cohort coverage and validation](results/control_analyses/validation.json)
 
 Run `python -B src/control_analyses.py --data <BayEst-data-folder>` from the project root using the existing EEG epochs and choice scores. The public outputs are cohort summaries and figures. The script also writes participant-level intermediate tables locally.
+
+A fresh clone needs the full `--data` run first. After it generates the participant-level tables for all 33 recordings, `--aggregate-only` can rebuild the cohort summaries and figures from that output directory.

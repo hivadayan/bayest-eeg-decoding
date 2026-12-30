@@ -253,6 +253,14 @@ def main():
     config = json.loads(Path("ANALYSIS_CONFIG.json").read_text())
     manifest = decoder.load_manifest(config)
     grouped = dict(tuple(manifest.groupby("recording_id")))
+    if args.aggregate_only:
+        required = ("eog_auc.csv", "choice_patterns.csv", "audit.json")
+        missing = [recording for recording in sorted(grouped)
+                   if not all((args.output / recording / name).is_file() for name in required)]
+        if missing:
+            parser.error("--aggregate-only needs results generated locally. First run "
+                         "python -B src/control_analyses.py --data <BayEst-data-folder> for the full cohort. "
+                         f"Participant-level inputs are missing for {len(missing)} of {len(grouped)} recordings.")
     if not args.aggregate_only:
         selection = pd.read_csv("results/verification/trial_selection.csv", low_memory=False)
         selection = selection.loc[selection.primary_eligible, decoder.KEY + list(ANCHOR_FIELDS.values())]

@@ -68,7 +68,7 @@ The calculation compares only scores from the same held-out model and stratum. P
 
 For the incorrect-only metric, use the same within-fold reference-axis and difficulty strata but drop conditioning on the other label, since it is determined by the target on errors. Compute pair-credit totals divided by pair counts across held-out folds. Both targets have identical matched error pairs. Use no correctness-based refitting or error-specific model selection. With all participants, the hypothetical null test-sampling precision is documented in the behavioral report.
 
-### Prespecified sensitivity analyses
+### Planned sensitivity analyses
 
 For all three research questions, repeat the scoring with the following held-out pair definitions using the same fitted scores and folds.
 

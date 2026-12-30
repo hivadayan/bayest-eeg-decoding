@@ -250,8 +250,9 @@ AUDIT_FIELDS = ["recording_id", "alignment", "fold", "time_index", "time_s",
 def input_signature(config_bytes, paths):
     digest = hashlib.sha256(Path(__file__).read_bytes() + config_bytes)
     for path in paths:
-        stat = path.stat()
-        digest.update(f"{path.name}:{stat.st_size}:{stat.st_mtime_ns}".encode())
+        digest.update(path.name.encode("utf-8") + b"\0")
+        with path.open("rb") as source:
+            digest.update(hashlib.file_digest(source, "sha256").digest())
     return digest.hexdigest()
 
 

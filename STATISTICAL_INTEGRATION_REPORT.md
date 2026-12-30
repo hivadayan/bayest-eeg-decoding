@@ -2,9 +2,9 @@
 
 ## Primary hypothesis tests
 
-All three tests used the same 33 participants. Each participant contributed one paired contrast and received equal weight. We tested the prespecified positive direction with 100,000 participant sign flips, adjusted the three p-values using Holm’s procedure at family-wise α = 0.05, and computed descriptive 95% intervals using 10,000 paired participant bootstrap resamples. Cohen’s `d_z` is the mean participant contrast divided by its sample standard deviation.
+All three tests used the same 33 participants. Each participant contributed one paired contrast and received equal weight. We tested the planned positive direction with 100,000 participant sign flips, adjusted the three p-values using Holm’s procedure at family-wise α = 0.05, and computed descriptive 95% intervals using 10,000 paired participant bootstrap resamples. Cohen’s `d_z` is the mean participant contrast divided by its sample standard deviation.
 
-| Hypothesis and prespecified contrast | Mean AUC contrast [95% interval] | Cohen’s `d_z` | One-sided p | Holm p | Result |
+| Hypothesis and planned contrast | Mean AUC contrast [95% interval] | Cohen’s `d_z` | One-sided p | Holm p | Result |
 | --- | ---: | ---: | ---: | ---: | --- |
 | H1 — Increase in choice minus stimulus AUC, all trials | +0.0424 [0.0231, 0.0656] | +0.670 | 0.000030 | 0.000090 | Supported |
 | H2 — Choice minus stimulus stability after accounting for same-time AUC | −0.0041 [−0.0073, −0.0010] | −0.438 | 0.99117 | 0.99117 | Predicted increase unsupported |
@@ -12,13 +12,13 @@ All three tests used the same 33 participants. Each participant contributed one 
 
 For **H1**, the mean choice-minus-stimulus difference changed from −0.0057 early (95% interval −0.0161 to +0.0044) to +0.0368 late (+0.0179 to +0.0604). For **H3**, it changed from −0.0008 early (−0.0147 to +0.0138) to +0.0450 late (+0.0208 to +0.0730). In both analyses the early interval includes zero, so the evidence supports an increasing relative choice advantage. A stimulus-to-choice crossover would also require early stimulus dominance.
 
-For **H2**, choice had higher absolute across-time AUC (0.5258 vs 0.5059) and the larger decline from its own same-time baseline. The objective-motion same-time interval (0.4984 to 0.5164) included the 0.5 chance reference. This weak same-time signal limits what its smaller decline can tell us about the stability of stimulus information. The negative estimate is reported with the prespecified positive-direction p-value.
+For **H2**, choice had higher absolute across-time AUC (0.5258 vs 0.5059) and the larger decline from its own same-time baseline. The objective-motion same-time interval (0.4984 to 0.5164) included the 0.5 chance reference. This weak same-time signal limits what its smaller decline can tell us about the stability of stimulus information. The negative estimate is reported with the planned positive-direction p-value.
 
 For sensitivity to the pair definition, all three alternate matching rules retained the direction of each primary estimate. The ranges across alternate rules were +0.0391 to +0.0415 for H1, −0.0043 to −0.0040 for H2 and +0.0433 to +0.0559 for H3. The sensitivity estimates are descriptive.
 
 ## Cluster tests across time
 
-Each research question had six prespecified maps, covering the stimulus, choice and paired choice-minus-stimulus results in both alignments. We shared 5,000 participant sign patterns across the maps and took the maximum cluster mass across all six maps for each permutation. Clusters used neighboring time points for curves and horizontal or vertical neighbors for matrices. The pointwise threshold was the two-sided 0.05 t cutoff with 32 degrees of freedom. Above-chance maps used positive clusters, and paired maps used clusters of either sign. Within-family p-values were compared with 0.05/3 to account for the three families.
+Each research question had six planned maps, covering the stimulus, choice and paired choice-minus-stimulus results in both alignments. We shared 5,000 participant sign patterns across the maps and took the maximum cluster mass across all six maps for each permutation. Clusters used neighboring time points for curves and horizontal or vertical neighbors for matrices. The pointwise threshold was the two-sided 0.05 t cutoff with 32 degrees of freedom. Above-chance maps used positive clusters, and paired maps used clusters of either sign. Within-family p-values were compared with 0.05/3 to account for the three families.
 
 | Trial set | Response-locked map | Observed cluster span | P adjusted across maps and families |
 | --- | --- | --- | ---: |

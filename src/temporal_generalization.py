@@ -122,8 +122,8 @@ def run_alignment(recording, alignment, rows, data, config, reference):
                 projected_diagonal = scores[local, same]
                 max_affine_error = max(max_affine_error, float(np.max(np.abs(projected_diagonal - diagonal[i, same]))))
                 np.testing.assert_allclose(projected_diagonal, diagonal[i, same], atol=SCORE_ATOL, rtol=0)
-                # Direct scores are algebraically equivalent and preserve exact ties.
-                scores[local, same] = diagonal[i, same]
+                # The verified archived scores preserve the original same-time pair rankings and ties.
+                scores[local, same] = earlier[same]
                 credits[i, :, :, start:stop] += group_credits(scores, strata)
             audit.append({
                 "recording_id": recording, "alignment": alignment, "target": target,
