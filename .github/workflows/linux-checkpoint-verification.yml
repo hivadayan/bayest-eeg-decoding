@@ -29,7 +29,7 @@ jobs:
         run: |
           git clone --single-branch --branch fix/linux-checkpoint-refits "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/clone"
           cd "$RUNNER_TEMP/clone"
-          test "$(git rev-parse HEAD)" = 'ad3f1293f6820449320301464958176dfbcbe43c'
+          test "$(git rev-parse HEAD)" = 'e99e6e183559a895ac62feb3677765a2cc841328'
           git lfs pull
           test "$(git lfs ls-files | grep -c ' \* ')" -eq 274
           test -z "$(git status --porcelain)"
