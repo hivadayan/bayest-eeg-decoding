@@ -1,0 +1,74 @@
+name: Linux checkpoint diagnostic
+
+on:
+  push:
+    branches: [verify/linux-checkpoints]
+
+permissions:
+  contents: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install full lockfile in a clean Linux venv
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install -r requirements-lock.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Pull s01 LFS inputs
+        run: git lfs pull --include='results/preprocessing/s01*.npz,results/choice_decoding/s01/*.npz,results/stimulus_decoding/s01/*.npz,results/temporal_generalization/s01/*.npz' --exclude=''
+      - name: Measure saved score and AUC differences
+        shell: bash
+        run: |
+          python -B - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          from pathlib import Path
+          from types import SimpleNamespace
+          import numpy as np
+          sys.path.insert(0, 'src')
+          import control_analyses as control
+          import decode_choice as choice
+          import decode_stimulus as decoder
+          import temporal_generalization as temporal
+          config = json.loads(Path('ANALYSIS_CONFIG.json').read_text())
+          rows = decoder.load_manifest(config).query("recording_id == 's01'").sort_values('source_row').reset_index(drop=True)
+          folders = SimpleNamespace(stimulus_output=Path('results/stimulus_decoding'), choice_output=Path('results/choice_decoding'))
+          labels = choice.labels(rows)
+          for alignment, file in zip(decoder.ALIGNMENTS, choice.epoch_paths(config, 's01')):
+              data, _ = decoder.load_epochs(file, 's01', alignment, rows, None)
+              reference = temporal.earlier_scores(folders, 's01', alignment, rows, decoder.ALIGNMENTS[alignment])
+              scores = {target: np.empty_like(values) for target, values in reference.items()}
+              scalp_drift = 0.
+              window = np.flatnonzero(control.window_mask(alignment, config))
+              for train, test in control.split_folds(rows):
+                  _, _, diag, _ = temporal.fit_fold(data, rows, train, test, config['model'])
+                  for i, target in enumerate(temporal.TARGETS):
+                      scores[target][test] = diag[i].T
+                  weights = decoder.joint_weights(labels['choice_label'][train], labels['stimulus_label'][train])
+                  for t in window:
+                      _, train_x, test_x = control.features(data, t, train, test)
+                      held, _, _ = decoder.fit_scores(train_x, test_x, labels['choice_label'][train], weights, config['model'])
+                      scalp_drift = max(scalp_drift, np.max(np.abs(held - reference['choice'][test, t])))
+              for target in temporal.TARGETS:
+                  roles = rows if target == 'stimulus' else choice.choice_roles(rows)
+                  print(alignment, target, 'max score drift', float(np.max(np.abs(scores[target] - reference[target]))))
+                  for mode, strata in decoder.scoring_modes(config).items():
+                      first = decoder.matched_auc(roles, labels[f'{target}_label'], scores[target], strata)
+                      last = decoder.matched_auc(roles, labels[f'{target}_label'], reference[target], strata)
+                      print(alignment, target, mode, 'max pooled AUC drift', float(np.max(np.abs(first[0] - last[0]))),
+                            'max conditional', float(np.max(np.abs(first[1] - last[1]))))
+              print(alignment, 'scalp max score drift', float(scalp_drift))
+          PY
