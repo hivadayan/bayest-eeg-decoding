@@ -1,0 +1,48 @@
+name: Linux fresh-clone verification
+
+on:
+  push:
+    branches: [verify/linux-checkpoints]
+
+permissions:
+  contents: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Clone the committed fix and hydrate LFS
+        shell: bash
+        run: |
+          git clone --single-branch --branch fix/linux-checkpoint-refits "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/clone"
+          cd "$RUNNER_TEMP/clone"
+          test "$(git rev-parse HEAD)" = 'ad3f1293f6820449320301464958176dfbcbe43c'
+          git lfs pull
+          test "$(git lfs ls-files | grep -c ' \* ')" -eq 274
+          test -z "$(git status --porcelain)"
+          echo 'Hydrated all 274 LFS archives in a clean clone.'
+      - name: Install requirements-lock.txt in a clean Linux venv
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/clone"
+          python -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install -r requirements-lock.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Verify the full pipeline and direct scalp refit
+        shell: bash
+        run: |
+          python -B .github/verify_linux_clone.py "$RUNNER_TEMP/clone" "$RUNNER_TEMP/out" "$RUNNER_TEMP/reference" | tee -a "$GITHUB_STEP_SUMMARY"
