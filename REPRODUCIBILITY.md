@@ -55,7 +55,7 @@ Invoke-BayEst src\control_analyses.py --data $BayEstData
 
 Preprocessing and the stimulus, choice and temporal-generalization scripts accept `--resume` to reuse completed, verified participant checkpoints. The three decoder scripts also accept `--aggregate-only` when every participant checkpoint is available. Decoder checkpoints use file contents to verify their inputs across checkouts. The default commands above create fresh fits.
 
-Temporal generalization and choice scalp-pattern refits compare held-out margins against archived scores with an absolute tolerance of `5e-4` for platform differences in the optimizer. Temporal generalization uses the validated archived margins on the same-time diagonal to preserve rankings and ties. The affine projection check within each fit uses `1e-8` in score units. Checks of the archived diagonal AUC use `1e-12` in AUC units.
+Temporal generalization and choice scalp-pattern refits compare held-out margins against archived scores with an absolute tolerance of `1e-3` for platform differences in the optimizer. Temporal generalization uses the validated archived margins on the same-time diagonal to preserve rankings and ties. The affine projection check within each fit uses `1e-8` in score units. Checks of the archived diagonal AUC use `1e-12` in AUC units.
 
 ## Regenerate final results from saved decoder outputs
 

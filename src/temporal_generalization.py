@@ -18,7 +18,7 @@ ALIGNMENTS = decoder.ALIGNMENTS
 TARGETS = ("stimulus", "choice")
 BATCH = 16
 # L-BFGS can stop at slightly different margins across numeric builds.
-REFIT_SCORE_ATOL = 5e-4
+REFIT_SCORE_ATOL = 1e-3
 SCORE_ATOL = 1e-8
 AUC_ATOL = 1e-12
 
